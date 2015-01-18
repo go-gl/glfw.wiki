@@ -13,6 +13,8 @@ rm -rf ./.git
 rm -rf ./.gitignore
 rm -rf ./CMake
 rm -rf ./CMakeLists.txt
+rm -rf ./src/CMakeLists.txt
+rm -rf ./src/*.in
 rm -rf ./README.md
 rm -rf ./cmake_uninstall.cmake.in
 rm -rf ./docs
