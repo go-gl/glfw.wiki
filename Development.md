@@ -11,6 +11,9 @@ git rev-parse HEAD > ../GLFW_C_REVISION.txt
 # Only keep the needed sources files in ./src, ./include and ./deps.
 rm -rf ./.git
 rm -rf ./.gitignore
+rm -rf ./.appveyor.yml
+rm -rf ./.github
+rm -rf ./.travis.yml
 rm -rf ./CMake
 rm -rf ./CMakeLists.txt
 rm -rf ./src/CMakeLists.txt
