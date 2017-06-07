@@ -24,3 +24,25 @@ rm -rf ./docs
 rm -rf ./examples
 rm -rf ./tests
 ```
+
+### Generating wayland source/header files
+
+Download and clone [`wayland-scanner`](https://github.com/wayland-project/wayland) and [`wayland-protocols`](https://github.com/wayland-project/wayland-protocols).
+
+Make sure to be in the `glfw` directory of the version you're changing.
+
+```bash
+export GOGLGLFW_PATH=`pwd`
+cd /tmp
+git clone https://github.com/wayland-project/wayland
+cd wayland
+./autogen.sh --disable-libraries --disable-documentation --disable-dtd-validation
+make wayland-scanner
+cd ..
+git clone https://github.com/wayland-project/wayland-protocols
+cd wayland-protocols
+cp ./unstable/pointer-constraints/pointer-constraints-unstable-v1.xml $GOGLGLFW_PATH
+cp ./unstable/relative-pointer/relative-pointer-unstable-v1.xml $GOGLGLFW_PATH
+cd $GOGLGLFW_PATH
+go generate
+```
