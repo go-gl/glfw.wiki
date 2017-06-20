@@ -3,6 +3,7 @@
 The following steps can be used to update the GLFW C source to latest official release.
 
 ```bash
+cd $GOPATH/src/github.com/go-gl/glfw/v3.2/glfw
 rm -rf ./glfw/
 git clone --depth 1 --branch latest https://github.com/glfw/glfw.git
 cd ./glfw/
@@ -27,11 +28,10 @@ rm -rf ./tests
 
 ### Generating wayland source/header files
 
-Download and clone [`wayland-scanner`](https://github.com/wayland-project/wayland) and [`wayland-protocols`](https://github.com/wayland-project/wayland-protocols).
-
-Make sure to be in the `glfw` directory of the version you're changing.
+You'll need [`wayland-scanner`](https://github.com/wayland-project/wayland) and [`wayland-protocols`](https://github.com/wayland-project/wayland-protocols).
 
 ```bash
+cd $GOPATH/src/github.com/go-gl/glfw/v3.2/glfw
 export GOGLGLFW_PATH=`pwd`
 cd /tmp
 git clone https://github.com/wayland-project/wayland
