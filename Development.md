@@ -45,4 +45,5 @@ cp ./unstable/pointer-constraints/pointer-constraints-unstable-v1.xml $GOGLGLFW_
 cp ./unstable/relative-pointer/relative-pointer-unstable-v1.xml $GOGLGLFW_PATH
 cd $GOGLGLFW_PATH
 go generate
+rm pointer-constraints-unstable-v1.xml relative-pointer-unstable-v1.xml
 ```
