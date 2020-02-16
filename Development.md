@@ -3,15 +3,19 @@
 The following steps can be used to update the GLFW C source to latest official release.
 
 ```bash
-cd $GOPATH/src/github.com/go-gl/glfw/v3.2/glfw
+# Make sure to be in the directory of the glfw package you want to update.
+cd $GOPATH/src/github.com/go-gl/glfw/v3.3/glfw
+
 rm -rf ./glfw/
-git clone --depth 1 --branch latest https://github.com/glfw/glfw.git
+git clone --depth 1 --branch latest https://github.com/glfw/glfw  # 'latest' branch points to latest stable release.
 cd ./glfw/
 git rev-parse HEAD > ../GLFW_C_REVISION.txt
 
 # Only keep the needed sources files in ./src, ./include and ./deps.
 rm -rf ./.git
 rm -rf ./.gitignore
+rm -rf ./.gitattributes
+rm -rf ./.mailmap
 rm -rf ./.appveyor.yml
 rm -rf ./.github
 rm -rf ./.travis.yml
